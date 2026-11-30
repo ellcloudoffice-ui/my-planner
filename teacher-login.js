@@ -1,10 +1,10 @@
 (() => {
  const $=id=>document.getElementById(id);
- async function check(){for(const id of ['portal','retry','logout'])$(id).hidden=true;$('status').textContent='Menyemak sesi guru…';try{
- const r=await fetch('./api/teacher-session',{cache:'no-store',credentials:'same-origin'});const d=await r.json();
- if(d.authenticated===true&&d.role==='guru'&&typeof d.email==='string'){$('status').textContent='Guru disahkan: '+d.email;$('portal').hidden=false;$('logout').hidden=false}
- else if(d.configured===false){$('status').textContent='Log masuk guru belum diaktifkan oleh pentadbir. Portal masih dalam mod akses biasa.';$('portal').textContent='Buka portal sementara';$('portal').hidden=false;$('retry').hidden=false}
- else{$('status').textContent='Sesi belum disahkan. Log masuk melalui Cloudflare Access, kemudian buka aplikasi semula.';$('retry').hidden=false}
- }catch{$('status').textContent='Sesi tidak dapat disemak. Pastikan sambungan internet dan log masuk Access tersedia.';$('retry').hidden=false}}
- $('retry').addEventListener('click',()=>location.reload());check();
+ const path='/api/teacher-session',status=t=>{$('status').textContent=t};
+ function state(d){$('login').hidden=!d.configured||d.authenticated;$('portal').hidden=!d.authenticated;$('logout').hidden=!d.authenticated;$('retry').hidden=d.configured;status(d.authenticated?'Akses guru disahkan.':d.configured?'Masukkan kata laluan yang diberikan oleh admin.':'Admin belum menetapkan kata laluan. Portal dikunci sehingga konfigurasi selesai.')}
+ async function check(){try{const r=await fetch(path,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error();state(await r.json())}catch{status('Sambungan gagal. Semak internet dan cuba semula.');$('retry').hidden=false}}
+ $('login').addEventListener('submit',async e=>{e.preventDefault();const b=$('submit');if(b.disabled)return;b.disabled=true;status('Mengesahkan kata laluan…');try{const r=await fetch(path,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});const d=await r.json();if(!r.ok||!d.authenticated)throw Error(d.error||'Log masuk gagal.');$('password').value='';location.replace('/')}catch(e){status(e.message||'Log masuk gagal.');$('password').value='';$('password').focus()}finally{b.disabled=false}});
+ $('toggle').addEventListener('click',()=>{const p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('toggle').textContent=show?'Sembunyi':'Papar';$('toggle').setAttribute('aria-pressed',String(show))});
+ $('logout').addEventListener('click',async()=>{try{const r=await fetch(path,{method:'DELETE',credentials:'same-origin'});if(!r.ok)throw Error();location.replace('/teacher')}catch{status('Log keluar gagal. Cuba lagi.')}});
+ $('retry').addEventListener('click',check);check();
 })();

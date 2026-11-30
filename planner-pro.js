@@ -60,5 +60,6 @@ window.plannerLegacy={
  edit:id=>{const b=[...$('savedList').querySelectorAll('[data-edit]')].find(x=>x.dataset.edit===String(id));if(b)b.click()},
  print:id=>{const b=[...$('savedList').querySelectorAll('[data-edit]')].find(x=>x.dataset.edit===String(id));b?.closest('.lesson')?.querySelector('.pro-saved-print')?.click()}
 };
+settings.b.append(make('h3','','Sesi guru'),button('Log keluar guru',async()=>{if(!confirm('Pastikan semua RPH sudah disimpan. Log keluar sekarang?'))return;try{const r=await fetch('/api/teacher-session',{method:'DELETE',credentials:'same-origin'});if(!r.ok)throw Error();location.replace('/teacher')}catch{alert('Log keluar gagal. Cuba lagi.')}},'danger'));
 window.addEventListener('planner-di-change',updateStats);
 })();

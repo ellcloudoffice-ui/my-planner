@@ -1,17 +1,11 @@
-# My Planner DI — Android & Teacher Access
+# My Planner DI — Android & Teacher Password
+APK sedia ada menggunakan Android Custom Tabs dan membuka portal yang sama. Tidak perlu bina APK baharu untuk perubahan login.
 
-APK ini ialah aplikasi Android pembungkus portal menggunakan Android Custom Tabs (bukan WebView, bukan aplikasi luar talian penuh). Pengesahan Google/OTP berlaku di pelayar, bukan dalam aplikasi. Gunakan profil pelayar asal supaya localStorage lama boleh diakses jika pelayar dan origin sama.
+## Admin: aktifkan kata laluan
+1. Cloudflare Dashboard > Workers & Pages > my-planner > Settings > Variables and Secrets > Production. Tambah secret (encrypted) TEACHER_PASSWORD, sekurang-kurangnya 16 aksara, maksimum 256. Gunakan frasa yang panjang dan sukar diteka, atau kata laluan rawak. Jangan letak dalam GitHub, kod JavaScript, chat atau konfigurasi awam. Opsyen tambahan: TEACHER_SESSION_KEY ialah secret rawak berasingan untuk menandatangani sesi.
+2. Redeploy production. Jika Cloudflare Access lama pernah diaktifkan, pastikan polisi lama tidak lagi menyekat skrin login bersama, tetapi jangan matikan polisi lain.
+3. Uji dalam incognito: domain utama menghala ke /teacher, kata laluan salah ditolak, kata laluan betul membuka dashboard, API AI tanpa cookie ditolak, log keluar menyekat dashboard semula. Uji production dan preview. Preview tanpa secret sengaja dikunci.
+4. Edarkan kata laluan melalui saluran dalaman guru sahaja. Tukar secret dan redeploy jika bocor; perubahan kata laluan membatalkan sesi lama selepas deployment aktif. Sesi tamat selepas 12 jam. Rate limit dalam proses hanya perlindungan tambahan (bukan had global); gunakan WAF/rate limiting di domain sendiri jika tersedia.
+5. Semak dan gunakan konfigurasi Pages yang fail closed jika kuota Functions habis, sebelum mengedar. Jangan gunakan untuk rekod sensitif sehingga konfigurasi dan pengasingan pengguna disahkan.
 
-## Build
-GitHub Actions → Build My Planner Android APK → run latest → Artifacts → My-Planner-DI-test-APK. Ekstrak ZIP, pasang APK. Build percubaan ditandatangani debug. Kunci debug CI boleh berubah, jadi binaan percubaan tidak dijamin boleh dikemas kini tanpa uninstall. Gunakan keystore release yang stabil sebelum edaran rasmi.
-Local: Java 17, Android SDK 35, Gradle 8.9; cd android && gradle :app:assembleDebug.
-
-## Aktifkan log masuk guru (pentadbir Cloudflare)
-1. Sandarkan RPH dan gunakan profil pelayar berasingan bagi setiap guru.
-2. Cloudflare Pages > projek my-planner > Settings > General > Enable access policy untuk preview.
-3. Zero Trust > Access controls > Applications: edit aplikasi Pages, tambah production hostname my-planner-32z.pages.dev dan lindungi *.my-planner-32z.pages.dev. Pastikan tiada policy bypass, allowlist alamat e-mel guru yang diluluskan sahaja. Pilih One-time PIN, atau Google Workspace jika telah dikonfigurasi. Jangan benarkan semua domain murid.
-4. Di Pages > Settings > Variables and Secrets, tambah TEACHER_ACCESS_TEAM (nama team sahaja, tanpa .cloudflareaccess.com) dan TEACHER_ACCESS_AUD (Application Audience dari Access). Jika production dan preview mempunyai AUD berbeza, gunakan binding per environment yang sepadan; sebaiknya satu Access app dengan kedua-dua hostname.
-5. Redeploy dan uji melalui incognito: e-mel guru yang diluluskan diterima, e-mel lain ditolak, API tanpa sesi ditolak, log keluar berfungsi. Jangan edarkan kepada guru sebelum ujian ini lulus.
-Teacher page memaparkan identiti hanya selepas token Access disahkan secara kriptografi. Jika belum dikonfigurasi, ia menyatakan status dengan jelas. Access edge policy ialah kawalan akses utama; login page tidak menggantikan polisi.
-Rekod sedia ada kekal di localStorage (tiada sync awan atau pemisahan akaun dalam profil browser yang sama). Jangan kongsi profil dengan guru lain. Sandarkan JSON sebelum menukar peranti.
-Docs: https://developers.cloudflare.com/pages/platform/known-issues/ ; https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/
+Login ini ialah akses bersama, bukan identiti guru per individu. Tiada sync awan; data kekal pada profil pelayar/origin yang sama. Guru mesti menggunakan profil peribadi, jangan berkongsi profil. Sandarkan RPH sebelum menukar peranti.
