@@ -1,8 +1,8 @@
-import {configured,json,authenticated,passwordMatches,issue,clear,sameOrigin} from '../_lib/teacher-auth.js';
+import {configured,configurationStatus,json,authenticated,passwordMatches,issue,clear,sameOrigin} from '../_lib/teacher-auth.js';
 // Best-effort per-isolate throttling; not a distributed rate limit.
 const attempts=new Map(),WINDOW=5*60*1000,LIMIT=8;
 function bucket(request){const now=Date.now(),ip=request.headers.get('CF-Connecting-IP')||'unknown';for(const [k,v] of attempts)if(v.until<=now)attempts.delete(k);let b=attempts.get(ip);if(!b){if(attempts.size>=2000)return null;b={n:0,until:now+WINDOW};attempts.set(ip,b)}return b}
-export async function onRequestGet({request,env}){return json({configured:configured(env),authenticated:await authenticated(request,env),role:'guru'})}
+export async function onRequestGet({request,env}){return json({configured:configured(env),configuration:configurationStatus(env),authenticated:await authenticated(request,env),role:'guru'})}
 export async function onRequestPost({request,env}){
  if(!sameOrigin(request))return json({error:'Permintaan tidak dibenarkan.'},403);
  if(!configured(env))return json({error:'Admin belum menetapkan kata laluan.'},503);

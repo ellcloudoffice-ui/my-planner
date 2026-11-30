@@ -1,7 +1,8 @@
 const COOKIE='__Host-mp_teacher';
 const TTL=12*60*60;
 const enc=new TextEncoder();
-export const configured=env=>typeof env.TEACHER_PASSWORD==='string'&&env.TEACHER_PASSWORD.length>=16&&env.TEACHER_PASSWORD.length<=256;
+export const configurationStatus=env=>typeof env.TEACHER_PASSWORD!=='string'||!env.TEACHER_PASSWORD.length?'missing':env.TEACHER_PASSWORD.trim().length<16?'too_short':env.TEACHER_PASSWORD.length>256?'too_long':'ready';
+export const configured=env=>configurationStatus(env)==='ready';
 export const json=(body,status=200,headers={})=>Response.json(body,{status,headers:{'Cache-Control':'no-store, private',...headers}});
 const b64=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
