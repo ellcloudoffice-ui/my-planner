@@ -1,4 +1,4 @@
-const CACHE_NAME="my-planner-di-v7-unified-1";
+const CACHE_NAME="my-planner-di-v8-english-1";
 const APP_SHELL=["./","./index.html","./manifest.webmanifest","./studio.css","./studio.js","./planner-pro.js","./planner-pro.css","./planner-pastel.css","./planner-pastel.js","./planner-logo.svg","./di-cycle.css","./di-cycle.js","./curriculum.js","./curriculum.css","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("my-planner-di-") && key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
