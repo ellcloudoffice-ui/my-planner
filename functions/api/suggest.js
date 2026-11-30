@@ -1,9 +1,10 @@
 const sections = {
+  intro:["intro"], steps:["steps"], closure:["closure"], lo:["lo"], success:["success"], evaluation:["assessment","evidence"], reflection:["reflection"],
   activities: ['reteach','core','enrich'],
   goals: ['lo','success','assessment'],
   materials: ['resources','support'],
 };
-sections.all = [...sections.goals,...sections.activities,...sections.materials];
+sections.all = [...sections.goals,"evidence","intro","steps","closure","reflection",...sections.activities,...sections.materials];
 const methods = ['Soal jawab','Exit ticket','Mini whiteboard','Pemerhatian guru','Latihan bertulis','Rakan semak'];
 const reply = (body,status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 
@@ -25,13 +26,14 @@ export async function onRequestPost({ request, env }) {
     'Anda pembantu perancangan pengajaran sekolah rendah Malaysia. Jawab dalam '+data.language+'.',
     'Gunakan konteks guru di bawah. Selaraskan hasil dengan tempoh dan objektif. Tulis langkah dan contoh yang khusus kepada topik.',
     'reteach ialah bimbingan berstruktur, core latihan sasaran dan enrich cabaran lanjutan. lo ialah objektif boleh diukur, success kriteria kejayaan, resources bahan dan support sokongan murid.',
+    'intro: pencetus minat dan soalan awal. steps: urutan aktiviti seluruh kelas, tindakan guru dan murid, serta anggaran minit mengikut tempoh diberi. closure: rumusan dan semakan akhir. evidence: contoh tugasan atau respons yang menunjukkan penguasaan. reflection: beri soalan refleksi atau ayat dengan tempat kosong untuk diisi guru selepas PdP. Jangan nyatakan keputusan sebenar murid.',
     'Pulangkan satu objek JSON sahaja dengan nilai teks untuk semua kunci berikut: '+fields.join(', ')+'.',
     'Jika diminta, assessment mesti tepat salah satu daripada: '+methods.join(', ')+'. Jangan reka kod DSKP atau pencapaian sebenar murid.'
   ].join('\n');
   try {
     const result = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast',{
       messages:[{role:'system',content:instructions},{role:'user',content:JSON.stringify(context)}],
-      max_tokens:1800,
+      max_tokens:data.focus === "all" ? 2500 : 1200,
       response_format:{type:'json_schema',json_schema:{type:'object',properties:Object.fromEntries(fields.map(k=>[k,k==='assessment'?{type:'string',enum:methods}:{type:'string'}])),required:fields}}
     });
     const draft=typeof result.response==='string'?JSON.parse(result.response):result.response;
