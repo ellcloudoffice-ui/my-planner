@@ -33,12 +33,12 @@ const key='my-planner-curriculum-v1';
 function read(){try{const x=JSON.parse(localStorage.getItem(key)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
 function lookup(sub,y){return read()[subjectName(sub)+'|'+yearOf(y)]||catalog[subjectName(sub)+'|'+yearOf(y)]||null}
 function emit(e){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}
-function options(el,items,placeholder,selected){el.replaceChildren(new Option(placeholder,''));for(const x of [...new Set(items.filter(Boolean))])el.add(new Option(x,x));if(selected&&![...el.options].some(o=>o.value===selected))el.add(new Option(selected+' (sedia ada)',selected));el.value=selected||''}
+function options(el,items,placeholder,selected){el.replaceChildren(new Option(placeholder,''));for(const x of [...new Set(items.filter(Boolean))]){const o=new Option(x,x);if(el.dataset.curriculumTitles==='1')o.dataset.uiOriginal='1';el.add(o)}if(selected&&![...el.options].some(o=>o.value===selected))el.add(new Option(selected+' (sedia ada)',selected));el.value=selected||''}
 function attach({year,subject,theme,topic}){
  if(!year||!subject||!theme||!topic||topic.dataset.curriculum==='1')return;
  topic.dataset.curriculum='1';topic.removeAttribute('list');
  const themeIsSelect=theme.tagName==='SELECT',themePick=themeIsSelect?theme:mk('select'),topicPick=mk('select'),subjectPick=mk('select');
- subjectPick.setAttribute('aria-label','Pilih mata pelajaran');topicPick.setAttribute('aria-label','Pilih topik atau unit');themePick.setAttribute('aria-label','Pilih tema atau bidang');
+ subjectPick.setAttribute('aria-label','Pilih mata pelajaran');topicPick.dataset.curriculumTitles='1';themePick.dataset.curriculumTitles='1';topicPick.setAttribute('aria-label','Pilih topik atau unit');themePick.setAttribute('aria-label','Pilih tema atau bidang');
  subject.before(subjectPick);if(!themeIsSelect)theme.before(themePick);topic.before(topicPick);
  const note=mk('div','','cur-note');topic.after(note);
  const manual=mk('input');manual.placeholder='Taip tema sendiri, jika perlu';manual.setAttribute('aria-label','Tema sendiri');manual.hidden=true;

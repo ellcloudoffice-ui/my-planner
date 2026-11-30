@@ -1,5 +1,5 @@
 import {configured,authenticated,json} from './_lib/teacher-auth.js';
-const publicPaths=new Set(['/teacher','/teacher.html','/teacher-login.js','/api/teacher-session','/planner-logo.svg','/sw.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icon-192.png','/icon-512.png','/icon-maskable-512.png']);
+const publicPaths=new Set(['/teacher','/teacher.html','/teacher-login.js','/ui-language.js','/ui-language.css','/api/teacher-session','/planner-logo.svg','/sw.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icon-192.png','/icon-512.png','/icon-maskable-512.png']);
 export async function onRequest({request,env,next}){
  const url=new URL(request.url),path=url.pathname.replace(/\/+$/,'')||'/';
  if(!publicPaths.has(path)&&!await authenticated(request,env)){
