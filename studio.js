@@ -3,10 +3,12 @@
   const dialog = el('aiDialog');
   const labels = {
     lo:'Objektif pembelajaran', success:'Kriteria kejayaan', assessment:'Pentaksiran formatif',
+    intro:'Set induksi', steps:'Langkah pengajaran', closure:'Penutup', evidence:'Bukti pembelajaran', reflection:'Panduan refleksi selepas PdP',
     reteach:'Reteach · Bimbingan', core:'Core · Latihan', enrich:'Enrich · Cabaran',
     support:'Sokongan murid', resources:'Bahan pengajaran'
   };
   const groups = {
+    intro:["intro"], steps:["steps"], closure:["closure"], lo:["lo"], success:["success"], evaluation:["assessment","evidence"], reflection:["reflection"],
     activities:['reteach','core','enrich'], all:Object.keys(labels),
     goals:['lo','success','assessment'], materials:['resources','support']
   };
@@ -35,6 +37,7 @@
       'Bahasa jawapan: '+el('aiLang').value+'. Gunakan konteks ini: '+JSON.stringify(context),
       'Arahan guru: '+el('aiNotes').value,
       'Selaraskan aktiviti dengan objektif dan masa. Bagi setiap aktiviti, nyatakan tindakan guru, tugasan murid, contoh konkrit dan bukti pembelajaran. Pastikan tiga kumpulan mempunyai cabaran berbeza. Nyatakan sasaran boleh diukur. Jangan reka kod DSKP atau pencapaian sebenar murid.',
+      'intro: pencetus minat dan soalan awal. steps: urutan aktiviti seluruh kelas, tindakan guru dan murid, serta anggaran minit mengikut tempoh diberi. closure: rumusan dan semakan akhir. evidence: contoh tugasan atau respons yang menunjukkan penguasaan. reflection: beri soalan refleksi atau ayat dengan tempat kosong untuk diisi guru selepas PdP. Jangan nyatakan keputusan sebenar murid.',
       'Pulangkan satu objek JSON sahaja. Setiap nilai ialah teks ringkas. Gunakan kunci berikut: '+JSON.stringify(Object.fromEntries(selectedFields().map(key=>[key,labels[key]]))),
       'Jika diminta, nilai assessment mesti tepat salah satu daripada '+JSON.stringify(methods)
     ].join('\n');
