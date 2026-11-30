@@ -1,26 +1,17 @@
-# My Planner DI V1 — PWA
+# My Planner DI · Studio Guru
 
-## Fail
-- `index.html`: planner dan panduan pemasangan.
-- `manifest.webmanifest`: metadata Progressive Web App.
-- `sw.js`: service worker dan cache app shell asas.
-- `icons/`: ikon 192px, 512px dan maskable.
-- `README.md`: panduan ini.
+Portal pengajaran terbeza untuk telefon dan komputer. Rancangan disimpan menggunakan kunci localStorage versi asal. Gunakan domain dan pelayar yang sama untuk mengakses rancangan lama, atau pindahkan melalui Eksport / Import JSON.
 
-## Push ke GitHub
-1. Ekstrak ZIP.
-2. Muat naik fail dan folder di dalam ZIP ke root repo `ellcloudoffice-ui/my-planner`. Pastikan `index.html` berada terus di root.
-3. Commit dan push ke branch `main`.
-4. Tunggu deployment Cloudflare Pages berjaya.
-5. Buka domain HTTPS dan uji pemasangan pada iOS dan Android.
+## Penerbitan
+Ekstrak pakej dan muat naik kandungannya ke root ellcloudoffice-ui/my-planner, menggantikan fail versi lama. Cloudflare Pages boleh menyajikan folder ini sebagai laman statik tanpa build. Selepas deployment, muat semula portal untuk mengaktifkan kemas kini PWA.
 
-## Pemasangan
-- iPhone/iPad: buka laman HTTPS dalam Safari → Share → Add to Home Screen.
-- Android: buka laman HTTPS dalam Chrome → menu ⋮ → Install app atau Add to Home screen. Prompt bergantung pada sokongan browser.
-- Service worker dan pemasangan PWA memerlukan HTTPS; `file://` tidak mencukupi.
+## Studio AI
+Isi subjek, tahun/kelas dan topik. Buka studio AI, pilih jenis cadangan dan bahasa. Untuk pilihan Gemini, masukkan kunci Gemini API peribadi daripada Google AI Studio dan tekan Jana cadangan. Kunci hanya berada dalam tab semasa. Permintaan dihantar terus kepada Google dan menggunakan kuota kunci tersebut. Jangan masukkan kunci dalam kod atau GitHub.
 
-## Had prototaip
-Planner menyimpan rekod dalam `localStorage` setempat, bukan pangkalan data awan. Rekod tidak disegerakkan antara peranti. Service worker cache app shell asas sahaja. Uji pada Safari iOS dan Chrome Android sebelum penggunaan umum.
+Untuk ChatGPT, tekan Sediakan arahan, tampal dalam ChatGPT dan salin jawapan JSON kembali ke studio. Semak dan pilih medan sebelum memasukkannya ke borang. Simpan Rancangan selepas menyunting.
 
-## Auto-suggest Theme dan Learning Outcome
-Pilih Theme, kemudian pilih kemahiran (Listening, Speaking, Reading, Writing atau Language Arts/Vocabulary) untuk mengisi draf LO secara automatik. LO ialah cadangan umum yang boleh diedit, bukan salinan rasmi DSKP. Semak dengan DSKP dan RPT semasa sebelum menggunakannya. Untuk tema/topik lain, pilih Custom Theme dan edit medan yang berkaitan.
+Planner boleh digunakan luar talian selepas pemasangan cache di HTTPS. Penjanaan AI memerlukan internet.
+
+## Cloudflare Workers AI (pilihan lalai)
+Pastikan folder functions/api disertakan di root repositori. Deploy melalui integrasi Git Cloudflare Pages. Dalam Workers & Pages, pilih projek My Planner, Settings → Bindings → Add → Workers AI. Namakan binding AI, simpan dan redeploy untuk persekitaran yang digunakan. Uji pada URL Pages dengan subjek, tahun dan topik.
+Guru menekan Jana cadangan tanpa kunci peribadi. Permintaan menggunakan kuota akaun Cloudflare projek. Jika portal terbuka, pelawat juga boleh menggunakan kuota tersebut. Untuk penggunaan dalaman, hadkan akses kepada pengguna sekolah melalui tetapan akses projek.
