@@ -3,3 +3,15 @@
 @media(max-width:560px){.di-home{padding:13px;grid-template-columns:1fr;gap:10px}.di-home>button{width:100%}.di-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.di-body{padding:12px}.di-head{padding:12px}.di-head h2{font-size:1.05rem}.di-grid{gap:0 8px}.di-tabs button{min-width:42%}.di-saved{flex-wrap:wrap}.di-saved>div{flex-basis:100%}}
 }
 @media print{body.di-printing>*:not(.di-print-root){display:none!important}body.di-printing .di-print-root{display:block!important;position:static!important}body:not(.di-printing) .di-print-root{display:none!important}.di-paper{color:#111;background:white;font:11pt/1.5 system-ui,sans-serif}.di-paper h1{font:700 16pt/1.25 system-ui;text-align:center;margin:0 0 8pt;color:#111}.di-paper h2{font:700 11pt/1.4 system-ui;margin:12pt 0 4pt;border-bottom:1px solid #888;break-after:avoid;color:#111}.di-paper p{white-space:pre-wrap;overflow-wrap:anywhere;orphans:3;widows:3;margin:0 0 8pt}.di-paper-meta{text-align:center;font-size:10pt;border:1px solid #999;padding:7pt}}
+@media screen{
+body.di-unified>main>.layout{display:none}
+.di-step{display:flex;align-items:center;gap:7px;text-align:left;background:#ffffffb8;color:#694977;border:1px solid #f1e5f2;border-radius:12px;padding:9px;min-width:0}
+.di-step:hover{background:#f4e4fa}.di-step small{overflow-wrap:anywhere}
+.di-dialog .di-tabs{position:sticky;top:60px;background:#fffafd;z-index:1}
+.di-day{border:1px solid #ecddec;background:#fffafd;border-radius:13px;padding:9px 12px;margin:8px 0}
+.di-day summary{padding:4px 0;color:#754488;font-weight:750;cursor:pointer}
+.di-preview{padding:15px;border:1px solid #eddfef;background:white;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}
+.di-preview .di-paper h1{font-size:1.1rem;text-align:center}.di-preview .di-paper h2{font-size:.91rem;margin:14px 0 5px;border-bottom:1px solid #ddd;padding-bottom:4px}.di-preview .di-paper p{white-space:pre-wrap;font-size:.85rem;margin:0 0 8px}
+#proLegacyEditor .layout{display:block}#proLegacyEditor .mp-editor-tag{color:#72567e}
+@media(max-width:560px){.di-dialog{width:96vw;max-height:92dvh}.di-dialog .di-tabs{top:53px;gap:5px}.di-dialog .di-tabs button{min-width:0;flex:1 1 29%;padding:9px 5px;font-size:.71rem}.di-step{padding:8px}.di-actions button{font-size:.78rem}.di-preview{padding:10px}}
+}
